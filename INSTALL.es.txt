@@ -1,0 +1,140 @@
+PERPETUITY   /   0.5.16 ALPHA   /   TRADUCCIÓN AL ESPAÑOL Y AL RUMANO
+GTA VI Story Mode   •   Windows x64   •   Versión del juego 1.0.2.1
+
+Traducción no oficial del mod Perpetuity de wShimp.
+Proyecto original   https://github.com/wShimp/Perpetuity
+
+Esta alpha es para pruebas. Espera errores. Haz una copia de tus partidas
+guardadas y de cualquier campaña de Perpetuity antes de jugar.
+
+IMPORTANTE: EL PAQUETE TRADUCIDO SE INSTALA A MANO
+
+El programa de instalación original solo acepta los archivos originales del
+mod, por eso no se incluye aquí. Tienes dos opciones:
+
+A. Sigue los pasos de INSTALACIÓN MANUAL, más abajo.
+
+B. Instala primero el paquete original de Perpetuity 0.5.16 con su programa
+   de instalación. Luego cierra el juego y copia el contenido de la carpeta
+   Files\Perpetuity\scripts de este paquete sobre la carpeta scripts del
+   runner. Acepta reemplazar los archivos.
+
+Si ya tienes Perpetuity 0.5.9 con VISE 0.9.1, elige la opción B. El programa
+de instalación también pasa VISE a una versión más nueva si lo confirmas.
+
+El mod arranca en rumano. Para pasarlo al español, abre el menú, entra en
+Opțiuni (Opciones) y cambia Limbă (Idioma). También puedes elegir inglés.
+En Opciones, en Juego, eliges Solo contratos o activas y desactivas cada
+función para la ranura de guardado actual.
+
+ACTUALIZACIONES
+
+Opciones > Buscar actualizaciones muestra la última versión y un avance de
+sus notas. El mod contacta a GitHub solo cuando eliges esta opción.
+
+Si después usas el programa de instalación para actualizar, verificar o
+reparar, este restaura los archivos originales y la traducción desaparece.
+Tras reparar la 0.5.16, copia de nuevo scripts, como en la opción B. No
+copies la traducción sobre otra versión del mod: necesita la 0.5.16.
+
+VISE también puede consultar GitHub cuando el overlay está activo. Para
+evitarlo, pon update_reminder = false bajo [vise] en vise.ini.
+
+QUÉ INCLUYE
+
+El ZIP incluye el mod Perpetuity y los componentes de VISE 0.9.7 que usa.
+Funciona sin conexión. Tú pones el juego y un runner compatible. No hace
+falta instalar por separado VISE Trainer, ViceHook, TrueKeys ni Kerosene.
+
+¿QUÉ CARPETA?
+
+Larp More Better
+  %LOCALAPPDATA%\larp-more-better\bin
+  Elige larp.exe o larp-znver5.exe. Ambos comparten esta carpeta.
+
+AmericasLauncher con Vodka
+  %LOCALAPPDATA%\AmericasLauncher\sources\vodka\target\release
+  Elige vodka.exe. Una carpeta sources o un build propio puede variar.
+
+Usa la carpeta que contiene el ejecutable que corre el juego. No uses las
+carpetas del launcher, del contenido del juego, de la caché ni de las
+dependencias de compilación. Usa un solo runner a la vez.
+
+INSTALACIÓN MANUAL
+
+1. Parte de un Story Mode sin conexión que funcione. Cierra el juego y el
+   runner. Primero haz una copia de los archivos existentes. Si ya juegas
+   Perpetuity, copia juntas tus partidas guardadas y la carpeta
+   scripts\.data del runner.
+2. En un runner limpio, combina el contenido de Files\VISE con la carpeta
+   del runner. Incluye xinput1_4.dll, vise_core.dll, profiles, plugins y
+   scripts. Omite este paso si ya tienes una instalación completa de
+   VISE 0.9.7. No sobrescribas otro loader, no mezcles versiones de VISE
+   ni reemplaces carpetas enteras. Conserva las bibliotecas existentes y
+   scripts\.data.
+3. Saca de plugins los archivos antiguos InPerpetuityBank.asi e
+   InPerpetuitySlots.asi. Combina Files\Perpetuity\plugins y
+   Files\Perpetuity\scripts con las carpetas del mismo nombre del runner.
+   Comprueba que ahora tengas ahí plugins\InPerpetuity.asi,
+   scripts\InPerpetuity.luau y scripts\lib\inperpetuity_i18n.luau.
+4. Crea o edita vise.ini junto al ejecutable del runner. Agrega estas
+   claves a sus secciones existentes. Conserva un valor mayor de
+   max_storage_bytes si ya está definido. Conserva los ajustes
+   existentes de frame_gen_compat.
+
+   [vise]
+   enable_overlay = true
+   game_tick = frame
+   log_level = info
+   frame_gen_compat = off
+
+   [luau]
+   max_storage_bytes = 1048576
+
+5. Inicia el juego como siempre. Carga una partida de Story Mode y espera
+   a poder moverte libremente. Pulsa F1, o mantén R3 y toca D-pad abajo.
+   Comprueba que aparezca 0.5.16 en Opciones. Si cambiaste la tecla en una
+   campaña existente, usa esa tecla.
+
+SI EL MENÚ NO SE ABRE
+
+Asegúrate de que el runner elegido sea el que iniciaste. Busca en su
+vise.log el mensaje de carga de Perpetuity. Si falta el registro, confirma
+que VISE se carga en ese runner. Si Perpetuity está esperando una ranura,
+carga una partida de Story Mode, deja activo el nivel info del registro y
+comprueba que esté el plugin único combinado. La campaña es independiente
+en cada ranura de guardado.
+
+Si vise.log muestra un error en un archivo inperpetuity_i18n o
+inperpetuity_text, comprueba que todos los archivos de
+Files\Perpetuity\scripts\lib estén en scripts\lib. Para volver a la
+versión original, instala de nuevo el paquete original 0.5.16.
+
+QUITAR PERPETUITY
+
+Cierra el juego. Elimina de la carpeta del runner solo estos elementos.
+
+  plugins\InPerpetuity.asi
+  scripts\InPerpetuity.luau
+  scripts\lib\inperpetuity_content.luau
+  scripts\lib\inperpetuity_crew.luau
+  scripts\lib\inperpetuity_people.luau
+  scripts\lib\inperpetuity_i18n.luau
+  scripts\lib\inperpetuity_text_en.luau
+  scripts\lib\inperpetuity_text_es.luau
+  scripts\lib\inperpetuity_text_forms.luau
+  scripts\lib\inperpetuity_text_ro.luau
+  scripts\InPerpetuityAudio
+  scripts\InPerpetuityFonts
+
+Conserva scripts\.data para no perder tu campaña. Deja los archivos
+compartidos de VISE si otros mods los usan. Si partiste de un runner
+completamente limpio, también puedes quitar los archivos que aparecen en
+Files\VISE y el vise.ini nuevo, siempre que ningún otro mod ni cambio
+dependa de ellos. Nunca borres enteras las carpetas scripts, plugins o
+profiles.
+
+Guía del jugador (ES).md explica los controles, los contratos, el
+territorio, la banda y los rivales. La carpeta Licenses contiene los avisos
+de terceros y los créditos de VISE.
+Proyecto VISE   https://github.com/letilav0/VISE

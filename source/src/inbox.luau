@@ -32,22 +32,23 @@ return function(v,portrait,rect,dot,line,label,paragraph,face,width,rail,listRow
         sub=reader
         local capacity,leading=10,25
         q.capacity=capacity
-        if q.scale~=scale or q.font~=sub or q.text~=v.opening[1] or q.closed~=v.closing or q.aside~=v.aside or q.enclosure~=v.enclosure then
+        if q.scale~=scale or q.lang~=I18n.language or q.font~=sub or q.text~=v.opening[1] or q.closed~=v.closing or q.aside~=v.aside or q.enclosure~=v.enclosure then
             q.enclosure=v.enclosure
             q.aside=v.aside
-            q.scale=scale q.font=sub q.text=v.opening[1] q.closed=v.closing
+            q.scale=scale q.lang=I18n.language q.font=sub q.text=v.opening[1] q.closed=v.closing
             local rows={}
             local function push(s,c,align,space)
                 table.insert(rows,{s,c,align,space=space})
             end
             local function passage(text,c,align,brief)
                 local part=""
+                text=I18n.tr(text)
                 for gap,word in text:gmatch("(%s*)(%S+)") do
                     local t=if part=="" then word else part..gap..word
                     -- Briefs separate the directions from the backstory with two spaces.
                     -- Preserve John's deliberate spacing and the stacked outgoing sign-off.
                     local split=gap:find("\n",1,true) or (brief and gap:find("  ",1,true))
-                    if part~="" and (split or width(t,sub)>827) then
+                    if part~="" and (split or width(I18n.done(t),sub)>827) then
                         push(part,c,align,split and not align)
                         part=word
                     else part=t end
@@ -63,7 +64,7 @@ return function(v,portrait,rect,dot,line,label,paragraph,face,width,rail,listRow
             letter(v.opening)
             if v.closing then
                 push("",rule)
-                push("Completion",signature,nil,true)
+                push(I18n.tr("Completion"),signature,nil,true)
                 letter(v.closing)
             end
             -- Fit even the densest ten-line window. Keep the same rhythm as it scrolls.
@@ -81,7 +82,7 @@ return function(v,portrait,rect,dot,line,label,paragraph,face,width,rail,listRow
         for i=q.at+1,math.min(#q.rows,q.at+capacity) do
             local row=q.rows[i]
             if row[2]==rule then line(526,y+12,1362,y+12,rule)
-            else label(row[1],526,y,830,row[2],sub,if row[3] then 1 else nil) end
+            else label(I18n.done(row[1]),526,y,830,row[2],sub,if row[3] then 1 else nil) end
             y+=leading+(if row.space then q.gap else 0)
         end
         rail(1389,224,283,capacity,q.at+1,#q.rows)

@@ -184,7 +184,7 @@ function service.recognize(vise,rt,p,name,status,withFriend)
         elseif withFriend then "Easy. You remember who I told you about?"
         elseif p.tier then greetings[p.trait] or "I know that face. You remember mine?"
         else "Wait. I know you."
-    local ok,id=pcall(vise.subtitle.show,name.."   "..line,3300)
+    local ok,id=pcall(vise.subtitle.show,name.."   "..I18n.plain(line),3300)
     if ok and type(id)=="number" and id>0 then rt.subtitle=id end
 end
 function service.silence(vise,rt)

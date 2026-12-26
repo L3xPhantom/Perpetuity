@@ -1,5 +1,13 @@
 # Building Perpetuity 0.5.16 Alpha
 
+## Romanian and Spanish translation
+
+This fork adds five modules in [source/src/i18n](source/src/i18n). `node source/build.cjs --release` copies them to `source/release/Perpetuity/scripts/lib` with the other scripts. The translated release contains those scripts plus the unmodified plugin, fonts, sounds and VISE files from the original 0.5.16 ZIP.
+
+The installer has not been adapted. `installer/Payload.cs` does not list the five new files, so do not ship an installer built from this fork without updating it. The rest of this page is the original build guide.
+
+## Original build guide
+
 Setup uses the VISE paths in `installer/Payload.cs` to detect a complete installation for Perpetuity-only mode. This check permits writing only Perpetuity files. Keep the normal loader verification and replacement rules separate.
 
 For the pinned VISE runtime, use the [0.5.16 Windows download](https://github.com/wShimp/Perpetuity/releases/tag/v0.5.16-alpha). These steps are for developers.

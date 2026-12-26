@@ -1,6 +1,6 @@
 -- GTA and VISE can report the same physical press on different ticks.
 return function(input,cfg,call,log,events)
-    local c={key=cfg.key,keyName=cfg.key,hotkeys={cfg.key,"F1","F2","Page Up","Page Down"}}
+    local c={key=cfg.key,keyName=cfg.key,hotkeys={cfg.key,"F10","F12","End"}}
     local held,wait,neutral,first,age=nil,0,false,nil,0
     local directions={"DPAD_LEFT","DPAD_RIGHT","DPAD_UP","DPAD_DOWN"}
     local xbox={accept="A",back="B",tabs="LB / RB",ask="X",stick="RS"}

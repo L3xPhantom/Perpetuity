@@ -104,10 +104,14 @@ function Display.draw(ui,v,angle)
         return font(ui,math.clamp(math.floor(n*scale+.5),10,128),bold)
     end
     local small,normal,strong,big=face(23),face(26),face(28,true),face(39,true)
+    I18n.probe(function(s)return ui.measure_text(s,normal)end)
     local function heading(n) return face(n,true) end
-    local function width(s,f) return ui.measure_text(s,f)/scale end
-    local function fit(s,span,f)
-        if width(s,f)<=span then return s end
+    -- The raw helpers take text that is already translated.
+    local tr=I18n.tr
+    local function rawWidth(s,f)return ui.measure_text(s,f)/scale end
+    local function width(s,f)return rawWidth(tr(s),f)end
+    local function rawFit(s,span,f)
+        if rawWidth(s,f)<=span then return s end
         local function shorten(n)
             while n>0 and n<#s and math.floor(string.byte(s,n+1)/64)==2 do n-=1 end
             return s:sub(1,n).."..."
@@ -115,10 +119,11 @@ function Display.draw(ui,v,angle)
         local lo,hi=0,#s
         while lo<hi do
             local n=math.ceil((lo+hi)/2)
-            if width(shorten(n),f)<=span then lo=n else hi=n-1 end
+            if rawWidth(shorten(n),f)<=span then lo=n else hi=n-1 end
         end
-        return shorten(lo)
+        return I18n.done(shorten(lo))
     end
+    local function fit(s,span,f)return rawFit(tr(s),span,f)end
     -- Small, texture-free silhouettes sized for the radar key, headers and alerts.
     local function badge(kind,x,y,r,owner)
         local c=signalColor[kind] or owner or white
@@ -164,15 +169,15 @@ function Display.draw(ui,v,angle)
         end
     end
     local onBlue=false
-    local function label(s,x,y,w,c,f,align)
+    local function rawLabel(s,x,y,w,c,f,align)
         if not s or s=="" then return end
         -- Keep family-colored names legible on white selections in both palettes.
         local hits=if c==ink or c==night then nil else mentions(s)
-        s=fit(s,w,f)
-        if align then x+=(w-width(s,f))*align end
+        s=rawFit(s,w,f)
+        if align then x+=(w-rawWidth(s,f))*align end
         local function draw(a,b,tone)
             if b<a then return end
-            local px=x+(if a==1 then 0 else width(s:sub(1,a-1),f))
+            local px=x+(if a==1 then 0 else rawWidth(s:sub(1,a-1),f))
             local r,g,bv=tone[1],tone[2],tone[3]
             if onBlue then
                 if tone==white or tone==ink or tone==night then r,g,bv=1,1,1
@@ -193,7 +198,9 @@ function Display.draw(ui,v,angle)
         end
         draw(start,#s,c)
     end
+    local function label(s,x,y,w,c,f,align)rawLabel(tr(s),x,y,w,c,f,align)end
     local function paragraph(s,x,y,w,c,f,row,limit,align)
+        s=tr(s)
         local n,part=1,""
         local hits=mentions(s)
         if hits then
@@ -204,12 +211,12 @@ function Display.draw(ui,v,angle)
         for gap,word in s:gmatch("(%s*)(%S+)") do
             if hits then word=word:gsub("\1"," ") end
             local t=if part=="" then word else part..gap..word
-            if n<limit and part~="" and width(t,f)>w then
-                label(part,x,y,w,c,f,align)
+            if n<limit and part~="" and rawWidth(t,f)>w then
+                rawLabel(part,x,y,w,c,f,align)
                 y+=row n+=1 part=word
             else part=t end
         end
-        label(part,x,y,w,c,f,align)
+        rawLabel(part,x,y,w,c,f,align)
         return y+row
     end
     local function attitude(d)
@@ -343,10 +350,10 @@ function Display.draw(ui,v,angle)
         end
         for _,t in ipairs(tags) do
             if not (t.x and t.y and t.x>0 and t.x<1 and t.y>0 and t.y<1) then continue end
-            local name=t.name
-            local info=(if t.job then "Target / " else "")..t.info
+            local name=tr(t.name)
+            local info=tr((if t.job then "Target / " else "")..t.info)
             local tone=if t.job then gold else colors[t.owner] or body
-            local attitudeText=t.disposition
+            local attitudeText=tr(t.disposition)
             local wa=ui.measure_text(name,title)
             local wb=ui.measure_text(info,caption)
             local wc=if attitudeText then ui.measure_text(attitudeText,caption)+math.ceil(14*scale*size) else 0
@@ -383,7 +390,7 @@ function Display.draw(ui,v,angle)
             end
             tagText(name,px-wa/2,py,if t.job then gold else white,title)
             tagText(info,px-(wb+wc)/2,py+row,tone,caption)
-            if attitudeText then tagText(attitudeText,px+(wb+wc)/2-ui.measure_text(attitudeText,caption),py+row,attitude(attitudeText),caption) end
+            if attitudeText then tagText(attitudeText,px+(wb+wc)/2-ui.measure_text(attitudeText,caption),py+row,attitude(t.disposition),caption) end
             if t.job and t.focus and x>15 and x<sw-15 and y>2 and y<sh-10 then
                 for _,d in ipairs({-1,1}) do ui.draw_line(x+7*d*size,y,x,y+5*size,gold[1],gold[2],gold[3],alpha,2*size) end
             end
@@ -393,10 +400,11 @@ function Display.draw(ui,v,angle)
         local p=v.contact
         local x,y=.86*sw,.953*sh
         local f=face(20,true)
-        reserve(x-math.max(ui.measure_text(p.name,f),ui.measure_text(p.disposition or "",face(18))),y-24*scale,44*scale)
-        tagText(p.name,x-ui.measure_text(p.name,f),y-24*scale,white,f)
+        local name,mood=tr(p.name),tr(p.disposition)
+        reserve(x-math.max(ui.measure_text(name,f),ui.measure_text(mood or "",face(18))),y-24*scale,44*scale)
+        tagText(name,x-ui.measure_text(name,f),y-24*scale,white,f)
         f=face(18)
-        if p.disposition then tagText(p.disposition,x-ui.measure_text(p.disposition,f),y,attitude(p.disposition),f) end
+        if mood then tagText(mood,x-ui.measure_text(mood,f),y,attitude(p.disposition),f) end
     end
     local function alerts()
         if v.ask then
@@ -981,20 +989,21 @@ function Display.draw(ui,v,angle)
         local groups=v.featureGroups or {[1]="Gameplay and display",[9]="Alerts and contracts",[13]="System"}
         local switches=Display.switches or {}
         Display.switches=switches
-        local y=if v.featureGroups then 119 else 106
+        local y=if v.featureGroups then 119 else 104
         local group,selectedGroup
         for i,opt in ipairs(s) do
             if groups[i] then
                 group=groups[i]
-                label(groups[i],57,y+7,370,muted,face(20,true))
+                local top=if v.featureGroups then y+7 else y+4
+                label(groups[i],57,top,370,muted,face(20,true))
                 if not v.featureGroups and i==13 then
-                    label(v.slot,461,y+8,194,muted,face(19),1)
-                    label("v"..v.installed,662,y+8,98,muted,face(19),1)
+                    label(v.slot,461,top+1,194,muted,face(19),1)
+                    label("v"..v.installed,662,top+1,98,muted,face(19),1)
                 end
-                y+=if v.featureGroups then 30 else 27
+                y+=if v.featureGroups then 30 else 24
             end
             local danger=not v.featureGroups and i==#s
-            if i==k then selectedGroup=group listRow(i,k,y,738,if v.featureGroups then 34 else 33)
+            if i==k then selectedGroup=group listRow(i,k,y,738,if v.featureGroups then 34 else 32)
             elseif not groups[i] and i~=k+1 then line(58,y-2,760,y-2,rule) end
             label(opt[1],58,y+5,363,if danger then red elseif v.featureGroups and opt[4] then muted else white,face(24,i==k))
             local value=opt[2]
@@ -1014,7 +1023,7 @@ function Display.draw(ui,v,angle)
                 label(if editing then "<   "..value.."   >" else value,420,y+6,340,if danger then red else body,small,1)
             end
             onBlue=false
-            y+=if v.featureGroups then 36 else 33
+            y+=if v.featureGroups then 36 else 32
         end
         local opt=s[k]
         label(selectedGroup,853,140,530,pink,face(20,true))
@@ -1052,6 +1061,16 @@ function Display.draw(ui,v,angle)
             return
         end
         if k==15 then return end
+        if k==18 then
+            local x=853
+            for _,code in ipairs(I18n.languages) do
+                local selected=code==I18n.language
+                rect(x,nextY+25,140,50,if selected then focusBlue else tile,11)
+                label(I18n.names[code],x,nextY+37,140,if selected then white else body,face(21,true),.5)
+                x+=149
+            end
+            return
+        end
         if k==16 then
             local x=853
             for _,key in ipairs(v.hotkeys) do

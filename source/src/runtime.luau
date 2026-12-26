@@ -2,6 +2,11 @@
 local function launch(vise,C,cfg,S,Display,Nav,NPC,Input,GameKit)
     local CREW=C.player
     local services=content.services
+    local function readLanguage()
+        local ok,code=pcall(function() return vise.storage.get("language") end)
+        if ok and type(code)=="string" then I18n.set(code) end
+    end
+    readLanguage()
     local enabled=S.enabled
     local Incident,Ownership=personnel.encounters,personnel.ownership
     S.storyApi=vise.story
@@ -2674,7 +2679,7 @@ local function launch(vise,C,cfg,S,Display,Nav,NPC,Input,GameKit)
                 padInput.listen(false) padInput.reset()
                 log("Menu closed / no HUD callback. Check VISE frame_gen_compat and DX12.")
                 if vise.subtitle and vise.subtitle.show then
-                    pcall(vise.subtitle.show,"Perpetuity released controls. Check the VISE overlay.",4200)
+                    pcall(vise.subtitle.show,I18n.plain("Perpetuity released controls. Check the VISE overlay."),4200)
                 end
                 return true
             end
@@ -3367,6 +3372,7 @@ local function launch(vise,C,cfg,S,Display,Nav,NPC,Input,GameKit)
         end
         slot=detected
         rt.waiting=nil
+        readLanguage()
         local prefix=slot.."."
         storage={
             get=function(k) return vise.storage.get(prefix..k) end,

@@ -6,14 +6,14 @@ See INSTALL.txt for setup. The game keeps running with the menu open.
 
 | Action | Keyboard | Controller |
 |---|---|---|
-| Open or close Perpetuity | F3 by default | R3 + D-pad Down |
+| Open or close Perpetuity | F1 by default | R3 + D-pad Down |
 | Change tabs | Q / E | L1 / R1 or LB / RB |
 | Navigate | Arrow keys | D-pad or left stick |
 | Select or go back | Enter / Backspace | Cross / Circle or A / B |
 | Help when prompted | H | D-pad Left |
 | Question a downed person | U | L2 or LT + D-pad Right |
 
-In **Options → Menu hotkey**, press Enter, choose F3, F1, F2, Page Up or Page Down with Left and Right, then press Enter to apply. Backspace cancels the change. Each campaign slot remembers its own key. The controller shortcut always works.
+In **Options → Menu hotkey**, press Enter, choose F1, F10, F12 or End with Left and Right, then press Enter to apply. Backspace cancels the change. Each campaign slot remembers its own key. The controller shortcut always works.
 
 In **Options → Check for updates**, press Enter or the controller confirm button to compare your version with the latest public Windows release and preview its notes. You can keep playing while it checks GitHub. If an update is available, close GTA and your runner, then run the Perpetuity installer again.
 
@@ -82,7 +82,7 @@ Check a family’s balance and most recent transaction after a deployment. Inter
 
 Spontaneous encounters happen about half as often as before. After fast travel or stepping out of a vehicle, you get at least **30 seconds** before a new random street group can appear. Traveling and fighting at a site leave tension intact.
 
-Travel away from busy sites and contract parties. Slow below about 18 mph and get a clear view within **24 m** to reveal the scene. You can pull over and come back if you pass it at speed. For a **Help** action, get out of your vehicle, close F3, keep a clear view and tap **H** or **D-pad Left**.
+Travel away from busy sites and contract parties. Slow below about 18 mph and get a clear view within **24 m** to reveal the scene. You can pull over and come back if you pass it at speed. For a **Help** action, get out of your vehicle, close F1, keep a clear view and tap **H** or **D-pad Left**.
 
 | Scene | What to try |
 |---|---|

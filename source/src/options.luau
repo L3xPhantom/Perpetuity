@@ -124,6 +124,7 @@ function M.view(v,w,S,cfg,ui,slot,operations,padInput)
         {"Map Key","Open","See which gang owns each crest and how to recognize raids, encounters and contract markers."},
         {"Menu hotkey",o.menuKey,"Choose the key that opens and closes Perpetuity in this save slot. The controller shortcut stays the same."},
         {"Check for updates",u.state,u.hint},
+        {"Language",I18n.name(),"Cycle the interface language. Mod text only; the game keeps its own language."},
         {"Restart mod",if ui.restartConfirm then "Confirm restart" else "Perpetuity",
             ui.restartError or (if ui.restartConfirm then "Restart now? Your campaign will be saved. Nearby characters may return in new positions. Go back to cancel."
                 else "Save and restart Perpetuity without leaving GTA. Contracts, territory and earnings carry over. Nearby encounters can restart."),true},
@@ -137,7 +138,7 @@ function M.view(v,w,S,cfg,ui,slot,operations,padInput)
     end
     v.selected=ui.option
     v.nav="Setting"
-    v.primary=if ui.option==#v.settings then (if ui.restartConfirm then "Confirm" else "Restart") elseif ui.option==1 or ui.option==15 then "Open" elseif ui.option>=3 and ui.option<=8 or ui.option==16 then "Choose" else "Toggle"
+    v.primary=if ui.option==#v.settings then (if ui.restartConfirm then "Confirm" else "Restart") elseif ui.option==1 or ui.option==15 then "Open" elseif ui.option>=3 and ui.option<=8 or ui.option==16 or ui.option==checkRow+1 then "Choose" else "Toggle"
     if ui.option==checkRow then
         v.update=u
         v.primary=if u.waiting then nil elseif u.state=="Not checked" then "Check" else "Check again"
@@ -165,6 +166,10 @@ function M.apply(ui,w,S,cfg,map,save,padInput,rt)
     elseif ui.option==12 then o.easy=not o.easy
     elseif ui.option==13 then o.diagnostics=not o.diagnostics
     elseif ui.option==14 then o.sounds=not o.sounds
+    elseif ui.option==checkRow+1 then
+        -- One choice for every save slot, so it is stored without the slot prefix.
+        pcall(vise.storage.set,"language",I18n.next())
+        return
     else return end
     save()
 end
@@ -187,14 +192,14 @@ function M.input(ui,dy,dx,enter,padInput,C,action)
             end
         end
     elseif dy<0 and ui.option==1 then ui.tabs=true
-    elseif dy~=0 then ui.option=math.clamp(ui.option+dy,1,checkRow+1)
+    elseif dy~=0 then ui.option=math.clamp(ui.option+dy,1,checkRow+2)
     elseif ui.option==1 then
         if enter then ui.features=1 padInput.gate() end
     elseif ui.option==15 then
         if enter then ui.legend=true padInput.gate() end
     elseif ui.option==checkRow then
         if enter then ui.updates.check() end
-    elseif ui.option==checkRow+1 then
+    elseif ui.option==checkRow+2 then
         if enter then
             ui.restartError=nil
             if ui.restartConfirm then ui.restartConfirm=nil ui.restart=true

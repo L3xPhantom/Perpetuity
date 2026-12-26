@@ -1,0 +1,139 @@
+PERPETUITY   /   0.5.16 ALPHA   /   TRADUCERE ÎN ROMÂNĂ ȘI SPANIOLĂ
+GTA VI Story Mode   •   Windows x64   •   Versiunea jocului 1.0.2.1
+
+Traducere neoficială a modului Perpetuity de wShimp.
+Proiectul original   https://github.com/wShimp/Perpetuity
+
+Această versiune alpha este pentru testare. Așteaptă-te la erori. Fă o
+copie a salvărilor și a oricărei campanii Perpetuity înainte să joci.
+
+IMPORTANT: PACHETUL TRADUS SE INSTALEAZĂ MANUAL
+
+Programul de instalare original acceptă doar fișierele originale ale
+modului, deci nu este inclus aici. Ai două variante:
+
+A. Urmează pașii de la INSTALARE MANUALĂ, mai jos.
+
+B. Instalează întâi pachetul original Perpetuity 0.5.16 cu programul lui de
+   instalare. Apoi închide jocul și copiază conținutul folderului
+   Files\Perpetuity\scripts din acest pachet peste folderul scripts al
+   runner-ului. Acceptă înlocuirea fișierelor.
+
+Dacă ai deja Perpetuity 0.5.9 cu VISE 0.9.1, alege varianta B. Programul
+de instalare trece și VISE la o versiune mai nouă, după ce confirmi.
+
+Modul pornește în română. Schimbi limba din Opțiuni, la Limbă: română,
+spaniolă sau engleză. În Opțiuni, la Joc, alegi Doar contracte sau pornești
+și oprești fiecare funcție pentru slotul de salvare curent.
+
+ACTUALIZĂRI
+
+Opțiuni > Caută actualizări îți arată ultima versiune și un fragment din
+note. Modul contactează GitHub doar când alegi această opțiune.
+
+Dacă folosești apoi programul de instalare ca să actualizezi, să verifici
+sau să repari, el pune la loc fișierele originale și traducerea dispare.
+După o reparare la 0.5.16, copiază din nou scripts, ca la varianta B. Nu
+copia traducerea peste altă versiune a modului: are nevoie de 0.5.16.
+
+VISE poate verifica și el GitHub când overlay-ul e pornit. Ca să oprești
+verificarea, pune update_reminder = false sub [vise] în vise.ini.
+
+CE CONȚINE
+
+ZIP-ul include modul Perpetuity și componentele VISE 0.9.7 pe care le
+folosește. Funcționează offline. Tu ai nevoie de joc și de un runner
+compatibil. Nu trebuie să instalezi separat VISE Trainer, ViceHook,
+TrueKeys sau Kerosene.
+
+CARE FOLDER?
+
+Larp More Better
+  %LOCALAPPDATA%\larp-more-better\bin
+  Alege larp.exe sau larp-znver5.exe. Ambele folosesc acest folder.
+
+AmericasLauncher cu Vodka
+  %LOCALAPPDATA%\AmericasLauncher\sources\vodka\target\release
+  Alege vodka.exe. Un folder sources sau un build propriu poate diferi.
+
+Folosește folderul în care se află executabilul care rulează jocul. Nu
+folosi folderele launcherului, ale conținutului jocului, cache-ul sau
+dependențele de build. Folosește un singur runner odată.
+
+INSTALARE MANUALĂ
+
+1. Pornește de la un Story Mode offline care funcționează. Închide jocul
+   și runner-ul. Fă întâi o copie a fișierelor existente. Dacă joci deja
+   Perpetuity, copiază împreună salvările jocului și folderul
+   scripts\.data al runner-ului.
+2. Pentru un runner curat, adaugă conținutul Files\VISE în folderul
+   runner-ului. Acesta include xinput1_4.dll, vise_core.dll, profiles,
+   plugins și scripts. Sari peste acest pas dacă ai deja o instalare
+   completă VISE 0.9.7. Nu suprascrie alt loader, nu amesteca versiuni
+   VISE și nu înlocui foldere întregi. Păstrează bibliotecile existente
+   și scripts\.data.
+3. Mută vechile fișiere InPerpetuityBank.asi și InPerpetuitySlots.asi
+   în afara folderului plugins. Adaugă Files\Perpetuity\plugins și
+   Files\Perpetuity\scripts în folderele cu același nume ale runner-ului.
+   Verifică dacă ai acum acolo plugins\InPerpetuity.asi,
+   scripts\InPerpetuity.luau și scripts\lib\inperpetuity_i18n.luau.
+4. Creează sau editează vise.ini lângă executabilul runner-ului. Adaugă
+   aceste chei în secțiunile lor existente. Păstrează o valoare
+   max_storage_bytes mai mare dacă există deja. Păstrează setările
+   frame_gen_compat existente.
+
+   [vise]
+   enable_overlay = true
+   game_tick = frame
+   log_level = info
+   frame_gen_compat = off
+
+   [luau]
+   max_storage_bytes = 1048576
+
+5. Pornește jocul ca de obicei. Încarcă o salvare Story Mode și așteaptă
+   să te poți mișca liber. Apasă F1 sau ține apăsat R3 și apasă scurt
+   D-pad jos. Verifică dacă apare 0.5.16 în Opțiuni. Dacă ai schimbat tasta
+   într-o campanie existentă, folosește tasta aleasă de tine.
+
+DACĂ MENIUL NU SE DESCHIDE
+
+Verifică dacă runner-ul ales este cel pe care l-ai pornit. Caută în
+vise.log-ul lui mesajul de încărcare Perpetuity. Dacă jurnalul lipsește,
+verifică dacă VISE se încarcă în acel runner. Dacă Perpetuity așteaptă un
+slot, încarcă o salvare Story Mode, lasă activ nivelul info al jurnalului
+și verifică dacă există pluginul unic combinat. Campania este separată
+pentru fiecare slot de salvare.
+
+Dacă vise.log arată o eroare la un fișier inperpetuity_i18n sau
+inperpetuity_text, verifică dacă toate fișierele din
+Files\Perpetuity\scripts\lib au ajuns în scripts\lib. Pentru a reveni la
+versiunea originală, instalează din nou pachetul original 0.5.16.
+
+ELIMINAREA PERPETUITY
+
+Închide jocul. Șterge din folderul runner-ului doar aceste elemente.
+
+  plugins\InPerpetuity.asi
+  scripts\InPerpetuity.luau
+  scripts\lib\inperpetuity_content.luau
+  scripts\lib\inperpetuity_crew.luau
+  scripts\lib\inperpetuity_people.luau
+  scripts\lib\inperpetuity_i18n.luau
+  scripts\lib\inperpetuity_text_en.luau
+  scripts\lib\inperpetuity_text_es.luau
+  scripts\lib\inperpetuity_text_forms.luau
+  scripts\lib\inperpetuity_text_ro.luau
+  scripts\InPerpetuityAudio
+  scripts\InPerpetuityFonts
+
+Păstrează scripts\.data ca să nu pierzi campania. Lasă fișierele VISE
+comune dacă le folosesc și alte moduri. Dacă ai pornit de la un runner
+complet curat, poți șterge și fișierele din Files\VISE și noul vise.ini,
+cu condiția ca niciun alt mod și nicio altă modificare să nu depindă de
+ele. Nu șterge niciodată integral folderele scripts, plugins sau profiles.
+
+Ghidul jucătorului (RO).md explică controalele, contractele, teritoriul,
+echipa și rivalii. Folderul Licenses conține notele terților și creditele
+VISE.
+Proiectul VISE   https://github.com/letilav0/VISE

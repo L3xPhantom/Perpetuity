@@ -1364,7 +1364,7 @@ local function people(C,S,w,journal,rt,call,exists,dead,pos,hit,closest,modelRol
             if key=="memorial" then t.revealed="Funeral marked on map"
             elseif site then
                 t.revealed=if item.topic=="locate" then "Officer marked on map"
-                    elseif item.topic=="orders" then "Raid marked on map  /  "..(if gamepad then "Menu" else w.options and w.options.menuKey or "F3").." > Map  /  "..C.sites[site].label
+                    elseif item.topic=="orders" then "Raid marked on map  /  "..(if gamepad then "Menu" else w.options and w.options.menuKey or "F1").." > Map  /  "..C.sites[site].label
                     else "Vacancy marked on map"
             else t.revealed=nil end
             fear(t)
